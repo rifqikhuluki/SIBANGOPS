@@ -23,13 +23,13 @@ const Create = () => {
     const { data, setData, post, errors, processing } = useForm<{
         nama_menu: string;
         kategori: string;
-        harga: number;
+        harga: number | string;
         is_active: boolean;
         image: File | null;
     }>({
         nama_menu: '',
         kategori: '',
-        harga: 0,
+        harga: '',
         is_active: true,
         image: null,
     });

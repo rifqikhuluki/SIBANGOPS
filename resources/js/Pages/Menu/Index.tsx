@@ -128,7 +128,12 @@ const Index = ({ menu }: { menu: MenusType }) => {
                                             <TableCell>
                                                 {menu.kategori}
                                             </TableCell>
-                                            <TableCell>{menu.harga}</TableCell>
+                                            <TableCell>
+                                                Rp{' '}
+                                                {menu.harga.toLocaleString(
+                                                    'id-ID',
+                                                )}
+                                            </TableCell>
                                             <TableCell>
                                                 {menu.is_active ? (
                                                     <Badge className="bg-green-500">
