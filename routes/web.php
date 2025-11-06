@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\KasirController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PermissionController;
@@ -13,6 +15,10 @@ use Inertia\Inertia;
 use Laravel\Fortify\Features;
 use Spatie\Permission\Contracts\Permission;
 
+
+// Public invoice
+Route::get('/invoice/{nomor_invoice}', [InvoiceController::class, 'show'])->name('invoice.show');
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'login'])->name('login');
     Route::post('/login/process', [LoginController::class, 'process'])->name('login.process');
@@ -25,6 +31,28 @@ Route::middleware(['web', 'auth'])->group(function () {
     Route::resource('user', UserController::class);
     Route::resource('roles', RoleController::class);
     Route::resource('permission', PermissionController::class);
+    Route::get('/kasir', [KasirController::class, 'index']);
+
+    // Halaman Kasir
+    Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
+    
+    // Proses transaksi (Bayar Sekarang & Bayar Nanti)
+    Route::post('/kasir/transaksi', [KasirController::class, 'store'])->name('kasir.store');
+    
+    // Lihat detail transaksi
+    Route::get('/kasir/transaksi/{id}', [KasirController::class, 'show'])->name('kasir.show');
+    
+    // List Open Bills
+    Route::get('/kasir/open-bills', [KasirController::class, 'getOpenBills'])->name('kasir.open-bills');
+    
+    // Bayar Open Bill (cicilan/lunas)
+    Route::post('/kasir/open-bill/{id}/pay', [KasirController::class, 'payOpenBill'])->name('kasir.pay-open-bill');
+    
+    // Kirim invoice via WhatsApp
+    Route::get('/kasir/transaksi/{id}/whatsapp', [KasirController::class, 'sendWhatsApp'])->name('kasir.whatsapp');
+
+        //List Pesanan/Transaksi
+    Route::get('/kasir/transaksi', [KasirController::class, 'transactions'])->name('kasir.transactions');
 });
 
 
