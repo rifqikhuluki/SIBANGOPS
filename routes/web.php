@@ -6,6 +6,8 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\StockItemController;
+use App\Http\Controllers\StockOpnameController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\Loggedin;
 use App\Http\Middleware\LoginCheck;
@@ -53,6 +55,22 @@ Route::middleware(['web', 'auth'])->group(function () {
 
         //List Pesanan/Transaksi
     Route::get('/kasir/transaksi', [KasirController::class, 'transactions'])->name('kasir.transactions');
+
+    Route::resource('stok-items', StockItemController::class);
+
+    Route::get('stok-opname', [StockOpnameController::class, 'index'])->name('stok-opname.index');
+
+    Route::get('stok-opname/create', [StockOpnameController::class, 'create'])->name('stok-opname.create');
+
+    Route::post('/stok-opname', [StockOpnameController::class, 'store'])->name('stok-opname.store');
+
+    Route::get('stok-opname/{stockOpname}/edit', [StockOpnameController::class, 'edit'])->name('stok-opname.edit');
+
+    Route::put('stok-opname/{stockOpname}', [StockOpnameController::class, 'update'])->name('stok-opname.update');
+
+    Route::get('stok-opname/{stockOpname}', [StockOpnameController::class, 'show'])->name('stok-opname.show');
+
+    Route::delete('stok-opname/{stockOpname}', [StockOpnameController::class, 'destroy'])->name('stok-opname.destroy');
 });
 
 

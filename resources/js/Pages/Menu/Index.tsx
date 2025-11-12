@@ -170,7 +170,7 @@ const Index = ({ menu }: { menu: MenusType }) => {
                             </Table>
                         </CardContent>
                     </Card>
-                    <IndexPagination menu={menu} />
+                    <IndexPagination links={menu} />
                 </div>
             </div>
         </Layout>

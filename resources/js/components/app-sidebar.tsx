@@ -49,6 +49,16 @@ const data = {
             title: 'Kelola Stok',
             url: '#',
             icon: Settings2,
+            items: [
+                {
+                    title: 'Items Stock',
+                    url: '/stok-items',
+                },
+                {
+                    title: 'Stock Opname',
+                    url: '/stok-opname',
+                },
+            ],
         },
         {
             title: 'Kelola Pengguna',
