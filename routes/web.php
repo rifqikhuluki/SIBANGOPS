@@ -4,6 +4,7 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\KasirController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PengeluaranController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\StockItemController;
@@ -16,7 +17,6 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
 use Spatie\Permission\Contracts\Permission;
-
 
 // Public invoice
 Route::get('/invoice/{nomor_invoice}', [InvoiceController::class, 'show'])->name('invoice.show');
@@ -71,6 +71,12 @@ Route::middleware(['web', 'auth'])->group(function () {
     Route::get('stok-opname/{stockOpname}', [StockOpnameController::class, 'show'])->name('stok-opname.show');
 
     Route::delete('stok-opname/{stockOpname}', [StockOpnameController::class, 'destroy'])->name('stok-opname.destroy');
+
+    Route::resource('pengeluaran', PengeluaranController::class);
+
+    Route::post('pengeluaran/scan-nota', [PengeluaranController::class, 'scanNota'])
+    ->name('pengeluaran.scan');
+    
 });
 
 

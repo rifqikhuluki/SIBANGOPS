@@ -24,6 +24,7 @@ const Layout: React.FC<LayoutProps> = ({ children, breadcrumbs, ...headerProps }
                     <main>
                         {children}
                     </main>
+
                     <Toaster position="top-center"/>
                 </SidebarInset>
         </SidebarProvider>

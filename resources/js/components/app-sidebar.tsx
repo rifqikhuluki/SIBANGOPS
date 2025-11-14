@@ -61,6 +61,11 @@ const data = {
             ],
         },
         {
+            title: 'Kelola Pengeluaran',
+            url: '/pengeluaran',
+            icon: BookOpen,
+        },
+        {
             title: 'Kelola Pengguna',
             url: '',
             icon: Bot,
