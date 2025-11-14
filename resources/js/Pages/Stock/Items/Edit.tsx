@@ -11,8 +11,15 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
+import { BreadcrumbItem } from '@/types';
 import { Link, useForm } from '@inertiajs/react';
 import { Loader2 } from 'lucide-react';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Kelola Stok', href: '' },
+    { title: 'Stock Items', href: '/stok-items' },
+    { title: 'Edit Items', href: '/stok-items/edit' },
+];
 
 interface ItemType {
     id: number;
@@ -37,7 +44,7 @@ const Edit = ({ item }: { item: ItemType }) => {
         put(`/stok-items/${item.id}`);
     }
     return (
-        <Layout>
+        <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between gap-3">

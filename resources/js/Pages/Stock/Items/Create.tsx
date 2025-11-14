@@ -11,8 +11,15 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
+import { BreadcrumbItem } from '@/types';
 import { Link, useForm } from '@inertiajs/react';
 import { Loader2 } from 'lucide-react';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Kelola Stok', href: '' },
+    { title: 'Stock Items', href: '/stok-items' },
+    { title: 'Tambah Items', href: '/stok-items/create' },
+];
 
 const Create = () => {
     const { data, setData, post, errors, processing } = useForm({
@@ -29,7 +36,7 @@ const Create = () => {
     }
 
     return (
-        <Layout>
+        <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between gap-3">

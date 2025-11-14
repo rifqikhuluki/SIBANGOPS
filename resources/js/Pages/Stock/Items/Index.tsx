@@ -19,11 +19,17 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { BreadcrumbItem } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
 import { debounce } from 'lodash';
 import { Search } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { toast } from 'sonner';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Kelola Stok', href: '' },
+    { title: 'Stock Items', href: '/stok-items' },
+];
 
 interface FlashMessage {
     success?: string;
@@ -115,7 +121,7 @@ const Index = ({ items, filters }: Props) => {
     }
 
     return (
-        <Layout>
+        <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between gap-3">

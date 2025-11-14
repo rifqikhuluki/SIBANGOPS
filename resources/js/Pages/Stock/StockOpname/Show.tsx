@@ -11,8 +11,15 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { BreadcrumbItem } from '@/types';
 import { Link } from '@inertiajs/react';
 import { JSX } from 'react';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Kelola Stok', href: '' },
+    { title: 'Stock Opname', href: '/stok-opname' },
+    { title: 'Lihat Opname', href: '/stok-opname/show' },
+];
 
 interface OpnameDetail {
     id: number;
@@ -71,7 +78,7 @@ const Show = ({ opname, details = [], summary }: ShowProps) => {
         );
     };
     return (
-        <Layout>
+        <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between">

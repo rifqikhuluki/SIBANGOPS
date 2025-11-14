@@ -19,8 +19,15 @@ import {
     TableRow,
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
+import { BreadcrumbItem } from '@/types';
 import { Link, router, useForm } from '@inertiajs/react';
 import { Loader2 } from 'lucide-react';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Kelola Stok', href: '' },
+    { title: 'Stock Opname', href: '/stok-opname' },
+    { title: 'Edit Opname', href: '/stok-opname/edit' },
+];
 
 interface StockItem {
     id: number;
@@ -102,7 +109,7 @@ const Edit = ({ opname, stockItems = [] }: EditProps) => {
     };
 
     return (
-        <Layout>
+        <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5">
