@@ -123,7 +123,7 @@ class PengeluaranController extends Controller
 
         DB::commit();
 
-        return redirect()->route('pengeluaran.show')
+        return redirect()->route('pengeluaran.show', $pengeluaran)
             ->with('success', 'Pengeluaran berhasil ditambahkan');
 
     } catch (\Exception $e) {

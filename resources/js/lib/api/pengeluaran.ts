@@ -1,51 +1,3 @@
-// export interface ScanNotaResponse {
-//     success: boolean;
-//     data?: {
-//         supplier: string;
-//         tanggal: string;
-//         kategori: string;
-//         catatan?: string;
-//         items: Array<{
-//             nama: string;
-//             qty: number;
-//             satuan: string | null;
-//             harga: number;
-//         }>;
-//     };
-//     message?: string;
-// }
-
-// /**
-//  * Scan nota image using Gemini AI
-//  */
-// export const scanNota = async (image: File): Promise<ScanNotaResponse> => {
-//     try {
-//         const formData = new FormData();
-//         formData.append('image', image);
-
-//         const response = await fetch('/pengeluaran/scan-nota', {
-//             method: 'POST',
-//             body: formData,
-//             headers: {
-//                 'X-CSRF-TOKEN':
-//                     document
-//                         .querySelector('meta[name="csrf-token"]')
-//                         ?.getAttribute('content') || '',
-//             },
-//         });
-
-//         if (!response.ok) {
-//             const error = await response.json();
-//             throw new Error(error.message || 'Gagal memproses gambar');
-//         }
-
-//         return await response.json();
-//     } catch (error) {
-//         console.error('Scan nota error:', error);
-//         throw error;
-//     }
-// };
-
 export interface ScanNotaResponse {
     success: boolean;
     data?: {
@@ -79,7 +31,6 @@ export const scanNota = async (image: File): Promise<ScanNotaResponse> => {
                     document
                         .querySelector('meta[name="csrf-token"]')
                         ?.getAttribute('content') || '',
-                // PENTING: paksa Laravel balas JSON, bukan HTML
                 Accept: 'application/json',
             },
         });

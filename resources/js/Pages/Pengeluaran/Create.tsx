@@ -1,4 +1,4 @@
-import { useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import { useRef, useState } from 'react';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -34,6 +34,12 @@ import {
 } from 'lucide-react';
 
 import { scanNota } from '@/lib/api/pengeluaran';
+import { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Kelola Pengeluaran', href: '/pengeluaran' },
+    { title: 'Tambah Pengeluaran', href: '/pengeluaran/create' },
+];
 
 interface PengeluaranItem {
     id: string;
@@ -307,7 +313,7 @@ const Create = () => {
     };
 
     return (
-        <Layout>
+        <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5">
@@ -572,7 +578,9 @@ const Create = () => {
                                 </div>
 
                                 <div className="mt-6 flex items-center justify-end gap-3 border-t pt-6">
-                                    <Button type="button">Batal</Button>
+                                    <Button type="button" asChild>
+                                        <Link href="/pengeluaran">Kembali</Link>
+                                    </Button>
                                     <Button type="submit" disabled={processing}>
                                         {processing && (
                                             <Loader2 className="mr-2 h-4 w-4 animate-spin" />

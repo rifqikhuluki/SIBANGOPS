@@ -18,11 +18,16 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { BreadcrumbItem } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
 import { debounce } from 'lodash';
 import { Search } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { toast } from 'sonner';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Kelola Pengeluaran', href: '/pengeluaran' },
+];
 
 interface FlashMessage {
     success?: string;
@@ -130,7 +135,7 @@ const Index = ({ pengeluarans, filters }: IndexProps) => {
     }
 
     return (
-        <Layout>
+        <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <h2 className="mb-3 text-lg font-semibold">Pengeluaran</h2>
@@ -174,7 +179,9 @@ const Index = ({ pengeluarans, filters }: IndexProps) => {
                         </Select>
                         {/*Button tambah opname*/}
                         <Button asChild>
-                            <Link href="/pengeluaran/create">Opname Baru</Link>
+                            <Link href="/pengeluaran/create">
+                                Tambah Pengeluaran
+                            </Link>
                         </Button>
                     </div>
                     {/*Tabel*/}

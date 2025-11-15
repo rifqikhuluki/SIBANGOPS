@@ -34,6 +34,12 @@ import {
 } from 'lucide-react';
 
 import { scanNota } from '@/lib/api/pengeluaran';
+import { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Kelola Pengeluaran', href: '/pengeluaran' },
+    { title: 'Edit Pengeluaran', href: '/pengeluaran/edit' },
+];
 
 interface PengeluaranItem {
     id: string;
@@ -361,7 +367,7 @@ const Edit = ({ pengeluaran }: EditProps) => {
     };
 
     return (
-        <Layout>
+        <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5">

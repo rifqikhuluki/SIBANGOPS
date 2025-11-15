@@ -11,7 +11,13 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import Layout from '@/components/ui/layout';
+import { BreadcrumbItem } from '@/types';
 import { Calendar, Edit, FileText, Package, Trash2, User } from 'lucide-react';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Kelola Pengeluaran', href: '/pengeluaran' },
+    { title: 'Lihat Pengeluaran', href: '/pengeluaran/show' },
+];
 
 interface ShowProps {
     pengeluaran: {
@@ -83,7 +89,7 @@ const Show = ({ pengeluaran }: ShowProps) => {
     };
 
     return (
-        <Layout>
+        <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
