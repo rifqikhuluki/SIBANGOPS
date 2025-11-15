@@ -94,15 +94,11 @@ const data = {
             items: [
                 {
                     title: 'Laporan Pemasukkan',
-                    url: '#',
+                    url: '/laporan-pemasukkan',
                 },
                 {
-                    title: 'Laporan Keuangan',
-                    url: '#',
-                },
-                {
-                    title: 'Laporan Karyawan',
-                    url: '#',
+                    title: 'Laporan Pengeluaran',
+                    url: '/laporan-pengeluaran',
                 },
             ],
         },

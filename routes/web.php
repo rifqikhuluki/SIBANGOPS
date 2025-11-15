@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\KasirController;
+use App\Http\Controllers\LaporanPemasukkanController;
+use App\Http\Controllers\LaporanPengeluaranController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PengeluaranController;
@@ -74,9 +76,23 @@ Route::middleware(['web', 'auth'])->group(function () {
 
     Route::resource('pengeluaran', PengeluaranController::class);
 
-    Route::post('pengeluaran/scan-nota', [PengeluaranController::class, 'scanNota'])
-    ->name('pengeluaran.scan');
+    Route::post('pengeluaran/scan-nota', [PengeluaranController::class, 'scanNota'])->name('pengeluaran.scan');
     
+    Route::get('laporan-pengeluaran', [LaporanPengeluaranController::class, 'index'])->name('laporan-pengeluaran.index');
+
+    Route::get('/laporan-pengeluaran/export/excel', [LaporanPengeluaranController::class, 'exportExcel'])
+    ->name('laporan-pengeluaran.export.excel');
+
+    Route::get('/laporan-pengeluaran/export/pdf', [LaporanPengeluaranController::class, 'exportPdf'])
+    ->name('laporan-pengeluaran.export.pdf');
+
+    Route::get('laporan-pemasukkan', [LaporanPemasukkanController::class, 'index'])->name('laporan-pemasukkan.index');
+
+    Route::get('/laporan-pemasukkan/export/excel', [LaporanPemasukkanController::class, 'exportExcel'])
+    ->name('laporan-pemasukkan.export.excel');
+
+    Route::get('/laporan-pemasukkan/export/pdf', [LaporanPemasukkanController::class, 'exportPdf'])
+    ->name('laporan-pemasukkan.export.pdf');
 });
 
 
