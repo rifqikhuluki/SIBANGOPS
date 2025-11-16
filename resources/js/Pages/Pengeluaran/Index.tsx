@@ -107,7 +107,7 @@ const Index = ({ pengeluarans, filters }: IndexProps) => {
     };
 
     const formatCurrency = (amount: number) => {
-        return 'Rp. ' + Math.round(amount).toLocaleString('id-ID');
+        return 'Rp ' + Math.round(amount).toLocaleString('id-ID');
     };
 
     function handleKategoriChange(value: string) {
