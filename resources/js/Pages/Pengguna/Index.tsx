@@ -34,7 +34,7 @@ const Index = ({ users }: { users: UserPage }) => {
     function deleteUser(id: number) {
         if (confirm('Apakah kamu yakin menghapus akun ini?')) {
             router.delete(`/user/${id}`);
-            toast.success('Role berhasil dihapus');
+            toast.success('Pengguna berhasil dihapus');
         }
     }
 

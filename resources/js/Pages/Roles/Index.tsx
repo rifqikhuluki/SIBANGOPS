@@ -46,9 +46,7 @@ const Index = ({ roles }: { roles: RolesPage }) => {
                         <div>Role</div>
                         <CardAction>
                             <Link href={'roles/create'}>
-                                <Button variant={'default'}>
-                                    Tambah Permission
-                                </Button>
+                                <Button variant={'default'}>Tambah Role</Button>
                             </Link>
                         </CardAction>
                     </div>
