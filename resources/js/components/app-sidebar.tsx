@@ -1,7 +1,15 @@
 'use client';
 
 import { usePage } from '@inertiajs/react';
-import { BookOpen, Bot, HomeIcon, Settings2 } from 'lucide-react';
+import {
+    FileText,
+    LayoutDashboard,
+    MenuSquare,
+    Package,
+    ShoppingBag,
+    Users,
+    Wallet,
+} from 'lucide-react';
 import * as React from 'react';
 
 import { NavMain } from '@/components/nav-main';
@@ -13,6 +21,7 @@ import {
     SidebarFooter,
     SidebarHeader,
     SidebarRail,
+    useSidebar,
 } from '@/components/ui/sidebar';
 import type { PageProps } from '@/types';
 
@@ -21,76 +30,79 @@ const data = {
         {
             title: 'Dashboard',
             url: '/',
-            icon: HomeIcon,
-            permission: 'dashboard.view',
+            icon: LayoutDashboard,
+            permission: 'dashboard',
         },
         {
             title: 'Kelola Pesanan',
             url: '#',
-            icon: Bot,
+            icon: ShoppingBag,
             items: [
                 {
                     title: 'Kasir',
                     url: '/kasir',
+                    permission: 'kasir',
                 },
                 {
                     title: 'List Pesanan',
                     url: '/kasir/transaksi',
+                    permission: 'list pesanan',
                 },
             ],
         },
         {
             title: 'Kelola Menu',
             url: '/menu',
-            icon: BookOpen,
-            permission: 'menu.view',
+            icon: MenuSquare,
+            permission: 'kelola menu',
         },
         {
             title: 'Kelola Stok',
             url: '#',
-            icon: Settings2,
+            icon: Package,
             items: [
                 {
                     title: 'Items Stock',
                     url: '/stok-items',
+                    permission: 'items stock',
                 },
                 {
                     title: 'Stock Opname',
                     url: '/stok-opname',
+                    permission: 'stock opname',
                 },
             ],
         },
         {
             title: 'Kelola Pengeluaran',
             url: '/pengeluaran',
-            icon: BookOpen,
+            icon: Wallet,
+            permission: 'kelola pengeluaran',
         },
         {
             title: 'Kelola Pengguna',
             url: '',
-            icon: Bot,
+            icon: Users,
             items: [
                 {
                     title: 'Pengguna',
                     url: '/user',
-                    permission: 'user.view',
                 },
                 {
                     title: 'Roles',
                     url: '/roles',
-                    permission: 'roles.view',
                 },
                 {
                     title: 'Permission',
                     url: '/permission',
-                    permission: 'permission.view',
                 },
             ],
+            permission: 'kelola pengguna',
         },
         {
             title: 'Kelola Laporan',
             url: '#',
-            icon: Bot,
+            icon: FileText,
             items: [
                 {
                     title: 'Laporan Pemasukkan',
@@ -101,6 +113,7 @@ const data = {
                     url: '/laporan-pengeluaran',
                 },
             ],
+            permission: 'kelola laporan',
         },
     ],
 };
@@ -116,11 +129,24 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         avatar: user?.avatar ?? '/avatars/default.png',
     };
 
+    const { state } = useSidebar();
+
     return (
         <Sidebar collapsible="icon" {...props}>
-            <SidebarHeader>
-                <div className="px-4 py-2 text-lg font-bold">
-                    {inertia.name}
+            <SidebarHeader className="px-3 py-3">
+                <div className="flex items-center gap-2">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary">
+                        <img
+                            src="/logo_putih.png"
+                            alt="Sibangops"
+                            className="h-6 w-6 object-contain"
+                        />
+                    </div>
+                    {state === 'expanded' && (
+                        <span className="p-1 text-lg font-black whitespace-nowrap text-foreground">
+                            SIBANGOPS
+                        </span>
+                    )}
                 </div>
             </SidebarHeader>
             <SidebarContent>
