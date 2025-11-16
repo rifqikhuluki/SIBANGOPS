@@ -36,9 +36,11 @@ export function LoginForm({
         <div className={cn('flex flex-col gap-6', className)} {...props}>
             <Card>
                 <CardHeader>
-                    <CardTitle>Login to your account</CardTitle>
-                    <CardDescription>
-                        Enter your email below to login to your account
+                    <CardTitle className="text-center text-xl font-extrabold">
+                        Login
+                    </CardTitle>
+                    <CardDescription className="text-center">
+                        Login untuk masuk ke dashboard
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -50,7 +52,7 @@ export function LoginForm({
                                     id="email"
                                     name="email"
                                     type="email"
-                                    placeholder="m@example.com"
+                                    placeholder="Masukkan email anda"
                                     required
                                     autoComplete="email"
                                     value={data.email}
@@ -81,6 +83,7 @@ export function LoginForm({
                                     id="password"
                                     name="password"
                                     type="password"
+                                    placeholder="Masukkan password anda"
                                     required
                                     autoComplete="current-password"
                                     value={data.password}
