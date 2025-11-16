@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\KasirController;
 use App\Http\Controllers\LaporanPemasukkanController;
@@ -29,16 +30,15 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['web', 'auth'])->group(function () {
-    Route::get('/', fn() => Inertia::render('Dashboard'))->name('dashboard');
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard')->middleware('permission:dashboard');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-    Route::resource('menu', MenuController::class);
-    Route::resource('user', UserController::class);
-    Route::resource('roles', RoleController::class);
-    Route::resource('permission', PermissionController::class);
-    Route::get('/kasir', [KasirController::class, 'index']);
+    Route::resource('menu', MenuController::class)->middleware('permission:kelola menu');
+    Route::resource('user', UserController::class)->middleware('permission:kelola pengguna');
+    Route::resource('roles', RoleController::class)->middleware('permission:kelola pengguna');
+    Route::resource('permission', PermissionController::class)->middleware('permission:kelola pengguna');
 
     // Halaman Kasir
-    Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
+    Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index')->middleware('permission:kasir');
     
     // Proses transaksi (Bayar Sekarang & Bayar Nanti)
     Route::post('/kasir/transaksi', [KasirController::class, 'store'])->name('kasir.store');
@@ -56,43 +56,45 @@ Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/kasir/transaksi/{id}/whatsapp', [KasirController::class, 'sendWhatsApp'])->name('kasir.whatsapp');
 
         //List Pesanan/Transaksi
-    Route::get('/kasir/transaksi', [KasirController::class, 'transactions'])->name('kasir.transactions');
+    Route::get('/kasir/transaksi', [KasirController::class, 'transactions'])->name('kasir.transactions')->middleware('permission:list pesanan');
 
-    Route::resource('stok-items', StockItemController::class);
+    Route::post('/kasir/transaksi/{id}/send-whatsapp', [KasirController::class, 'sendWhatsApp']);
 
-    Route::get('stok-opname', [StockOpnameController::class, 'index'])->name('stok-opname.index');
+    Route::resource('stok-items', StockItemController::class)->middleware('permission:items stock');
 
-    Route::get('stok-opname/create', [StockOpnameController::class, 'create'])->name('stok-opname.create');
+    Route::get('stok-opname', [StockOpnameController::class, 'index'])->name('stok-opname.index')->middleware('permission:stock opname');
 
-    Route::post('/stok-opname', [StockOpnameController::class, 'store'])->name('stok-opname.store');
+    Route::get('stok-opname/create', [StockOpnameController::class, 'create'])->name('stok-opname.create')->middleware('permission:stock opname');
 
-    Route::get('stok-opname/{stockOpname}/edit', [StockOpnameController::class, 'edit'])->name('stok-opname.edit');
+    Route::post('/stok-opname', [StockOpnameController::class, 'store'])->name('stok-opname.store')->middleware('permission:stock opname');
 
-    Route::put('stok-opname/{stockOpname}', [StockOpnameController::class, 'update'])->name('stok-opname.update');
+    Route::get('stok-opname/{stockOpname}/edit', [StockOpnameController::class, 'edit'])->name('stok-opname.edit')->middleware('permission:stock opname');
 
-    Route::get('stok-opname/{stockOpname}', [StockOpnameController::class, 'show'])->name('stok-opname.show');
+    Route::put('stok-opname/{stockOpname}', [StockOpnameController::class, 'update'])->name('stok-opname.update')->middleware('permission:stock opname');
 
-    Route::delete('stok-opname/{stockOpname}', [StockOpnameController::class, 'destroy'])->name('stok-opname.destroy');
+    Route::get('stok-opname/{stockOpname}', [StockOpnameController::class, 'show'])->name('stok-opname.show')->middleware('permission:stock opname');
 
-    Route::resource('pengeluaran', PengeluaranController::class);
+    Route::delete('stok-opname/{stockOpname}', [StockOpnameController::class, 'destroy'])->name('stok-opname.destroy')->middleware('permission:stock opname');
 
-    Route::post('pengeluaran/scan-nota', [PengeluaranController::class, 'scanNota'])->name('pengeluaran.scan');
+    Route::resource('pengeluaran', PengeluaranController::class)->middleware('permission:kelola pengeluaran');
+
+    Route::post('pengeluaran/scan-nota', [PengeluaranController::class, 'scanNota'])->name('pengeluaran.scan')->middleware('permission:kelola pengeluaran');
     
-    Route::get('laporan-pengeluaran', [LaporanPengeluaranController::class, 'index'])->name('laporan-pengeluaran.index');
+    Route::get('laporan-pengeluaran', [LaporanPengeluaranController::class, 'index'])->name('laporan-pengeluaran.index')->middleware('permission:kelola laporan');
 
     Route::get('/laporan-pengeluaran/export/excel', [LaporanPengeluaranController::class, 'exportExcel'])
-    ->name('laporan-pengeluaran.export.excel');
+    ->name('laporan-pengeluaran.export.excel')->middleware('permission:kelola laporan');
 
     Route::get('/laporan-pengeluaran/export/pdf', [LaporanPengeluaranController::class, 'exportPdf'])
-    ->name('laporan-pengeluaran.export.pdf');
+    ->name('laporan-pengeluaran.export.pdf')->middleware('permission:kelola laporan');
 
-    Route::get('laporan-pemasukkan', [LaporanPemasukkanController::class, 'index'])->name('laporan-pemasukkan.index');
+    Route::get('laporan-pemasukkan', [LaporanPemasukkanController::class, 'index'])->name('laporan-pemasukkan.index')->middleware('permission:kelola laporan');
 
     Route::get('/laporan-pemasukkan/export/excel', [LaporanPemasukkanController::class, 'exportExcel'])
-    ->name('laporan-pemasukkan.export.excel');
+    ->name('laporan-pemasukkan.export.excel')->middleware('permission:kelola laporan');
 
     Route::get('/laporan-pemasukkan/export/pdf', [LaporanPemasukkanController::class, 'exportPdf'])
-    ->name('laporan-pemasukkan.export.pdf');
+    ->name('laporan-pemasukkan.export.pdf')->middleware('permission:kelola laporan');
 });
 
 
