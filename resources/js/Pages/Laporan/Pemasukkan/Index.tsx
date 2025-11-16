@@ -27,7 +27,7 @@ import {
 import { BreadcrumbItem } from '@/types';
 import { router } from '@inertiajs/react';
 import { Search, TrendingUp } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
     Bar,
     BarChart,
@@ -142,6 +142,16 @@ const Index = ({
         filters?.tahun ? parseInt(filters.tahun) : new Date().getFullYear(),
     );
 
+    //generate 3 tahun terakhir
+    const tahunOptions = useMemo(() => {
+        const currentYear = new Date().getFullYear();
+        const years = [];
+        for (let i = 0; i < 3; i++) {
+            years.push(currentYear - i);
+        }
+        return years;
+    }, []);
+
     // Auto search with debounce
     useEffect(() => {
         const timeoutId = setTimeout(() => {
@@ -245,7 +255,7 @@ const Index = ({
                     </div>
 
                     <Card className="mb-5">
-                        <CardContent className="pt-6">
+                        <CardContent className="">
                             <div className="flex flex-wrap gap-4">
                                 <Select
                                     value={selectedBulan.toString()}
@@ -277,15 +287,14 @@ const Index = ({
                                         <SelectValue placeholder="Tahun" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="2023">
-                                            2023
-                                        </SelectItem>
-                                        <SelectItem value="2024">
-                                            2024
-                                        </SelectItem>
-                                        <SelectItem value="2025">
-                                            2025
-                                        </SelectItem>
+                                        {tahunOptions.map((tahun) => (
+                                            <SelectItem
+                                                key={tahun}
+                                                value={tahun.toString()}
+                                            >
+                                                {tahun}
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                                 <Button
