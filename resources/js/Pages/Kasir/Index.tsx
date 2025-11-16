@@ -380,7 +380,7 @@ const index = ({ menus }: Props) => {
                             {/* No WhatsApp */}
                             <div>
                                 <label className="mb-1.5 block text-sm text-gray-700">
-                                    No WhatsApp (Opsional)
+                                    No WhatsApp
                                 </label>
                                 <Input
                                     type="text"

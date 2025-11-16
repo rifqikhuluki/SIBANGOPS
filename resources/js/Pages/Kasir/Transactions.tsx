@@ -109,11 +109,16 @@ const Transaction = ({ transactions, filters }: Props) => {
         useState<TransactionType | null>(null);
     const [paymentTransaction, setPaymentTransaction] =
         useState<TransactionType | null>(null);
+    const [successTransaction, setSuccessTransaction] =
+        useState<TransactionType | null>(null);
 
     // Payment Dialog States
     const [metodePembayaran, setMetodePembayaran] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState('');
+
+    // WhatsApp Dialog States
+    const [isSendingWhatsApp, setIsSendingWhatsApp] = useState(false);
 
     useEffect(() => {
         if (flash?.success) {
@@ -186,8 +191,22 @@ const Transaction = ({ transactions, filters }: Props) => {
             },
             {
                 onSuccess: () => {
+                    // Buat object transaksi yang sudah lunas
+                    const completedTransaction = {
+                        ...paymentTransaction,
+                        status: 'completed' as 'completed' | 'pending',
+                        is_open_bill: false,
+                        metode_pembayaran: metodePembayaran,
+                        paid_amount: paymentTransaction.total,
+                        remaining_amount: 0,
+                    };
+
+                    // Tutup dialog pembayaran
                     setPaymentTransaction(null);
                     setMetodePembayaran('');
+
+                    // Tampilkan dialog success
+                    setSuccessTransaction(completedTransaction);
                 },
                 onError: (errors) => {
                     setError(
@@ -207,6 +226,42 @@ const Transaction = ({ transactions, filters }: Props) => {
             setPaymentTransaction(null);
             setMetodePembayaran('');
             setError('');
+        }
+    }
+
+    async function handleSendWhatsApp() {
+        if (!successTransaction) return;
+
+        setIsSendingWhatsApp(true);
+        try {
+            const response = await fetch(
+                `/kasir/transaksi/${successTransaction.id}/send-whatsapp`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN':
+                            document
+                                .querySelector('meta[name="csrf-token"]')
+                                ?.getAttribute('content') || '',
+                    },
+                },
+            );
+
+            const data = await response.json();
+
+            if (data.success && data.data?.whatsapp_url) {
+                window.open(data.data.whatsapp_url, '_blank');
+                toast.success('Invoice Terkirim');
+                setSuccessTransaction(null);
+            } else {
+                toast.error(data.message || 'Gagal mengirim WhatsApp');
+            }
+        } catch (error) {
+            toast.error('Terjadi kesalahan saat mengirim WhatsApp');
+            console.error(error);
+        } finally {
+            setIsSendingWhatsApp(false);
         }
     }
 
@@ -685,6 +740,135 @@ const Transaction = ({ transactions, filters }: Props) => {
                                 </Button>
                             </DialogFooter>
                         </form>
+                    )}
+                </DialogContent>
+            </Dialog>
+
+            {/* Success Payment Dialog with WhatsApp */}
+            <Dialog
+                open={!!successTransaction}
+                onOpenChange={() => setSuccessTransaction(null)}
+            >
+                <DialogContent className="max-w-md">
+                    <DialogHeader>
+                        <DialogTitle className="flex items-center gap-2 text-green-600">
+                            <CheckCircle size={24} />
+                            Pembayaran Berhasil!
+                        </DialogTitle>
+                        <DialogDescription>
+                            Transaksi telah dibayar lunas
+                        </DialogDescription>
+                    </DialogHeader>
+
+                    {successTransaction && (
+                        <div className="space-y-4">
+                            {/* Success Info */}
+                            <div className="rounded-lg bg-green-50 p-4">
+                                <div className="mb-3 flex items-center justify-between">
+                                    <span className="text-sm text-green-700">
+                                        Invoice
+                                    </span>
+                                    <span className="font-bold text-green-900">
+                                        {successTransaction.nomor_invoice}
+                                    </span>
+                                </div>
+                                <div className="mb-3 flex items-center justify-between">
+                                    <span className="text-sm text-green-700">
+                                        Pelanggan
+                                    </span>
+                                    <span className="font-semibold text-green-900">
+                                        {successTransaction.nama_pelanggan}
+                                    </span>
+                                </div>
+                                <div className="flex items-center justify-between border-t border-green-200 pt-3">
+                                    <span className="font-semibold text-green-700">
+                                        Total Dibayar
+                                    </span>
+                                    <span className="text-xl font-bold text-green-900">
+                                        {formatCurrency(
+                                            successTransaction.total,
+                                        )}
+                                    </span>
+                                </div>
+                            </div>
+
+                            {/* WhatsApp Section */}
+                            {successTransaction.whatsapp_pelanggan ? (
+                                <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
+                                    <div className="mb-2 flex items-center gap-2">
+                                        <div className="rounded-full bg-green-500 p-1">
+                                            <svg
+                                                className="h-4 w-4 text-white"
+                                                fill="currentColor"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                                            </svg>
+                                        </div>
+                                        <span className="font-semibold text-blue-900">
+                                            Kirim Nota via WhatsApp
+                                        </span>
+                                    </div>
+                                    <p className="text-sm text-blue-700">
+                                        Kirim nota pembayaran ke pelanggan
+                                        melalui WhatsApp{' '}
+                                        <span className="font-semibold">
+                                            {
+                                                successTransaction.whatsapp_pelanggan
+                                            }
+                                        </span>
+                                    </p>
+                                </div>
+                            ) : (
+                                <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+                                    <div className="flex items-center gap-2 text-gray-600">
+                                        <AlertCircle size={16} />
+                                        <span className="text-sm">
+                                            Nomor WhatsApp tidak tersedia
+                                        </span>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Footer Buttons */}
+                            <DialogFooter className="flex-col gap-2 sm:flex-row">
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    onClick={() => setSuccessTransaction(null)}
+                                    className="w-full sm:w-auto"
+                                    disabled={isSendingWhatsApp}
+                                >
+                                    Tutup
+                                </Button>
+                                {successTransaction.whatsapp_pelanggan && (
+                                    <Button
+                                        type="button"
+                                        onClick={handleSendWhatsApp}
+                                        disabled={isSendingWhatsApp}
+                                        className="w-full bg-green-600 hover:bg-green-700 sm:w-auto"
+                                    >
+                                        {isSendingWhatsApp ? (
+                                            <>
+                                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                                Membuka WhatsApp...
+                                            </>
+                                        ) : (
+                                            <>
+                                                <svg
+                                                    className="mr-2 h-4 w-4"
+                                                    fill="currentColor"
+                                                    viewBox="0 0 24 24"
+                                                >
+                                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                                                </svg>
+                                                Kirim via WhatsApp
+                                            </>
+                                        )}
+                                    </Button>
+                                )}
+                            </DialogFooter>
+                        </div>
                     )}
                 </DialogContent>
             </Dialog>

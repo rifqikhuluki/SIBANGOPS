@@ -259,7 +259,7 @@ class KasirController extends Controller
 
             // Format pesan dengan link invoice
             $message = "*KEDAI KOPI BANGSA*\n\n";
-            $message .= "Halo *{$transaction->nama_pelanggan}*! 👋\n\n";
+            $message .= "Halo *{$transaction->nama_pelanggan}*!\n\n";
             $message .= "Terima kasih atas pembelian Anda!\n";
             $message .= "Invoice: *{$transaction->nomor_invoice}*\n";
             $message .= "Total: *Rp " . number_format($transaction->total, 0, ',', '.') . "*\n\n";
@@ -268,12 +268,12 @@ class KasirController extends Controller
                 $message .= "Status: _Open Bill_\n";
                 $message .= "Sisa tagihan: Rp " . number_format($transaction->remaining_amount, 0, ',', '.') . "\n\n";
             } else {
-                $message .= "Status: _Lunas_ ✅\n\n";
+                $message .= "Status: _Lunas_ \n\n";
             }
             
-            $message .= "📄 Lihat invoice lengkap Anda di:\n";
+            $message .= "Lihat invoice lengkap Anda di:\n";
             $message .= $invoiceUrl . "\n\n";
-            $message .= "Terima kasih atas kunjungan Anda! 🙏☕";
+            $message .= "Terima kasih atas kunjungan Anda!";
 
             // Generate WhatsApp URL
             $whatsappUrl = "https://wa.me/{$phone}?text=" . urlencode($message);
