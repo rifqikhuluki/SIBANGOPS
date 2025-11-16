@@ -75,6 +75,14 @@ const Index = ({ menu }: { menu: MenusType }) => {
         }
     }
 
+    const formatRupiah = (num: number): string => {
+        return new Intl.NumberFormat('id-ID', {
+            style: 'currency',
+            currency: 'IDR',
+            minimumFractionDigits: 0,
+        }).format(num);
+    };
+
     return (
         <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
@@ -129,10 +137,7 @@ const Index = ({ menu }: { menu: MenusType }) => {
                                                 {menu.kategori}
                                             </TableCell>
                                             <TableCell>
-                                                Rp{' '}
-                                                {menu.harga.toLocaleString(
-                                                    'id-ID',
-                                                )}
+                                                {formatRupiah(menu.harga)}
                                             </TableCell>
                                             <TableCell>
                                                 {menu.is_active ? (
