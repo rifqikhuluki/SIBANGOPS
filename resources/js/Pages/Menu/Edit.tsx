@@ -55,12 +55,45 @@ const Edit = ({ menuData }: { menuData: MenuDataType }) => {
             ...data,
         });
     }
+
+    /// Tambahkan di dalam component Edit, sebelum return
+    const formatHarga = (harga: number): string => {
+        // Jika bulat, tampilkan tanpa desimal
+        if (Number.isInteger(harga)) {
+            return harga.toString();
+        }
+        // Jika ada desimal, tampilkan dengan format yang rapi
+        return harga.toString();
+    };
+
+    const handleNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+
+        if (value === '') {
+            setData('harga', 0);
+            return;
+        }
+
+        // Izinkan titik untuk desimal
+        const cleanValue = value.replace(/[^\d.]/g, '');
+
+        if (cleanValue === '') {
+            setData('harga', 0);
+            return;
+        }
+
+        const numValue = parseFloat(cleanValue);
+
+        if (!isNaN(numValue) && numValue >= 0) {
+            setData('harga', numValue);
+        }
+    };
     return (
         <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between">
-                        <div> Edit Menu </div>
+                        <h2 className="text-lg font-semibold">Edit Menu</h2>
                     </div>
                     <Card>
                         <CardContent>
@@ -134,16 +167,18 @@ const Edit = ({ menuData }: { menuData: MenuDataType }) => {
                                                 Harga Menu
                                             </label>
                                             <Input
-                                                type="number"
+                                                type="text"
+                                                inputMode="decimal"
                                                 placeholder="Masukkan harga menu"
                                                 id="harga"
-                                                value={data.harga}
-                                                onChange={(e) =>
-                                                    setData(
-                                                        'harga',
-                                                        Number(e.target.value),
-                                                    )
+                                                value={
+                                                    data.harga === 0
+                                                        ? ''
+                                                        : formatHarga(
+                                                              data.harga,
+                                                          )
                                                 }
+                                                onChange={handleNumberChange}
                                                 aria-invalid={!!errors.harga}
                                             />
                                             <InputError

@@ -43,12 +43,27 @@ const Edit = ({ item }: { item: ItemType }) => {
         e.preventDefault();
         put(`/stok-items/${item.id}`);
     }
+
+    const handleNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+
+        if (value === '') {
+            setData('stok_minimal', 0);
+            return;
+        }
+
+        const numValue = Number(value);
+
+        if (!isNaN(numValue) && numValue >= 0) {
+            setData('stok_minimal', numValue);
+        }
+    };
     return (
         <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between gap-3">
-                        <div>Edit Item</div>
+                        <h2 className="text-lg font-semibold">Edit Item</h2>
                     </div>
 
                     {/*Form*/}
@@ -177,13 +192,12 @@ const Edit = ({ item }: { item: ItemType }) => {
                                         placeholder="Masukkan harga menu"
                                         id="stok_minimal"
                                         min="0"
-                                        value={data.stok_minimal}
-                                        onChange={(e) =>
-                                            setData(
-                                                'stok_minimal',
-                                                Number(e.target.value),
-                                            )
+                                        value={
+                                            data.stok_minimal === 0
+                                                ? ''
+                                                : data.stok_minimal
                                         }
+                                        onChange={handleNumberChange}
                                         className={
                                             errors.stok_minimal
                                                 ? 'border-red-500'

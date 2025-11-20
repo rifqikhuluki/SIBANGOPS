@@ -21,6 +21,7 @@ const Create = ({ roles }: { roles: string[] }) => {
         name: '',
         email: '',
         password: '',
+        password_confirmation: '',
         roles: [] as string[],
     });
 
@@ -34,7 +35,9 @@ const Create = ({ roles }: { roles: string[] }) => {
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between gap-3">
-                        <div>Tambah Pengguna</div>
+                        <h2 className="mb-3 text-lg font-semibold">
+                            Tambah Pengguna
+                        </h2>
                     </div>
                     <Card>
                         <CardContent>
@@ -84,7 +87,32 @@ const Create = ({ roles }: { roles: string[] }) => {
                                         />
                                         <InputError message={errors.password} />
                                     </div>
-                                    <div></div>
+
+                                    <div className="mb-4">
+                                        <Label htmlFor="password_confirmation">
+                                            Konfirmasi Password
+                                        </Label>
+                                        <Input
+                                            id="password_confirmation"
+                                            type="password"
+                                            value={data.password_confirmation}
+                                            onChange={(e) =>
+                                                setData(
+                                                    'password_confirmation',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            aria-invalid={
+                                                !!errors.password_confirmation
+                                            }
+                                        />
+                                        <InputError
+                                            message={
+                                                errors.password_confirmation
+                                            }
+                                        />
+                                    </div>
+
                                     <Label>Pilih Role</Label>
                                     <div className="my-4">
                                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
@@ -126,7 +154,7 @@ const Create = ({ roles }: { roles: string[] }) => {
                                         </div>
                                     </div>
                                     <div className="mt-4 flex justify-end gap-3">
-                                        <Link href={'/roles'}>
+                                        <Link href={'/user'}>
                                             <Button>Kembali</Button>
                                         </Link>
                                         <Button
@@ -136,7 +164,7 @@ const Create = ({ roles }: { roles: string[] }) => {
                                             {processing && (
                                                 <Loader2 className="animate-spin" />
                                             )}
-                                            <span>Tambah Role</span>
+                                            <span>Tambah Pengguna</span>
                                         </Button>
                                     </div>
                                 </div>

@@ -46,7 +46,7 @@ class Menu extends Model
     ];
 
     protected $casts = [
-        'harga' => 'decimal:2',
+        'harga' => 'float',
         'is_active' => 'boolean',
     ];
 

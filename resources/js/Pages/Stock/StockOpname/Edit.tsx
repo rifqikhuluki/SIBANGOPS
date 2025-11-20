@@ -85,10 +85,21 @@ const Edit = ({ opname, stockItems = [] }: EditProps) => {
 
     const handleItemChange = (index: number, value: string) => {
         const next = [...data.items];
-        const v = value === '' ? 0 : parseFloat(value) || 0;
-        next[index].stok_saat_ini = v;
-        next[index].selisih = v - next[index].stok_sebelum;
-        setData('items', next);
+
+        if (value === '') {
+            next[index].stok_saat_ini = 0;
+            next[index].selisih = 0 - next[index].stok_sebelum;
+            setData('items', next);
+            return;
+        }
+
+        const v = parseFloat(value);
+
+        if (!isNaN(v) && v >= 0) {
+            next[index].stok_saat_ini = v;
+            next[index].selisih = v - next[index].stok_sebelum;
+            setData('items', next);
+        }
     };
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -284,7 +295,10 @@ const Edit = ({ opname, stockItems = [] }: EditProps) => {
                                                         type="number"
                                                         step="0.01"
                                                         value={
-                                                            item.stok_saat_ini
+                                                            item.stok_saat_ini ===
+                                                            0
+                                                                ? ''
+                                                                : item.stok_saat_ini
                                                         }
                                                         onChange={(e) =>
                                                             handleItemChange(

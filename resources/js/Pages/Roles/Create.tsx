@@ -32,7 +32,9 @@ const Create = ({ permissions }: { permissions: string[] }) => {
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between gap-3">
-                        <div>Tambah Role</div>
+                        <h2 className="mb-3 text-lg font-semibold">
+                            Tambah Role
+                        </h2>
                     </div>
                     <Card>
                         <CardContent>

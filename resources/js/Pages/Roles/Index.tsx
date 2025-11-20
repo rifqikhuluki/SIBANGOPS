@@ -43,7 +43,7 @@ const Index = ({ roles }: { roles: RolesPage }) => {
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between gap-3">
-                        <div>Role</div>
+                        <h2 className="mb-3 text-lg font-semibold">Role</h2>
                         <CardAction>
                             <Link href={'roles/create'}>
                                 <Button variant={'default'}>Tambah Role</Button>

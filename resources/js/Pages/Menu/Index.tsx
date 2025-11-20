@@ -87,6 +87,7 @@ const Index = ({ menu }: { menu: MenusType }) => {
         <Layout breadcrumbs={breadcrumbs}>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
+                    <h2 className="mb-3 text-lg font-semibold">Menu</h2>
                     <div className="mb-5 flex items-center justify-between gap-3">
                         <div className="relative w-full">
                             <Input

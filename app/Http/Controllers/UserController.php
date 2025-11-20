@@ -34,7 +34,7 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required|string',
             'email' => 'required|email:users,email',
-            'password' => 'required|string|min:8',
+            'password' => 'required|string|min:8|confirmed',
             'roles' => 'array',
             'roles.*' => 'string|exists:roles,name'
         ]);
@@ -53,7 +53,7 @@ class UserController extends Controller
         return redirect()->route('user.index')->with('message','Pengguna berhasil ditambahkan');
     }
 
-        public function edit(User $user){
+    public function edit(User $user){
         return Inertia('Pengguna/Edit', [
             'user' => $user->load('roles'),
             'roles' => Role::all()->pluck('name')
@@ -64,6 +64,7 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required|string',
             'email' => 'required|email:users,email' .$user->id,
+            'password' => 'nullable|string|min:8|confirmed',
             'roles' => 'array',
             'roles.*' => 'string|exists:roles,name'
         ]);
@@ -73,6 +74,12 @@ class UserController extends Controller
             'email' => $request->email,
         ]);
         
+        if($request->filled('password')){
+            $user->update([
+                'password' => bcrypt($request->password)
+            ]);
+        }
+    
         if($request->roles){
             $user->syncRoles($request->roles);
         }

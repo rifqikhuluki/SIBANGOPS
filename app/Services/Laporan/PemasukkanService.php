@@ -200,7 +200,7 @@ class PemasukkanService
             return [
                 'id' => $item->id,
                 'invoice' => $item->nomor_invoice,
-                'tanggal' => Carbon::parse($item->created_at)->format('d M Y H:i'),
+                'tanggal' => Carbon::parse($item->created_at)->format('d M Y'),
                 'pelanggan' => $item->nama_pelanggan ?? 'Umum',
                 'items' => $itemsDesc,
                 'jumlah_item' => $jumlahItem,
@@ -236,7 +236,7 @@ class PemasukkanService
             return [
                 'id' => $item->id,
                 'invoice' => $item->nomor_invoice,
-                'tanggal' => Carbon::parse($item->created_at)->format('d M Y H:i'),
+                'tanggal' => Carbon::parse($item->created_at)->format('d M Y'),
                 'pelanggan' => $item->nama_pelanggan ?? 'Umum',
                 'items' => $itemsDesc,
                 'jumlah_item' => $jumlahItem,

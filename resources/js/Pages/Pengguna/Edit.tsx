@@ -23,6 +23,8 @@ const Create = ({ roles, user }: { roles: string[]; user: UserRolesPage }) => {
     const { data, setData, put, errors, processing } = useForm({
         name: user.name,
         email: user.email,
+        password: '',
+        password_confirmation: '',
         roles: roleList || [],
     });
 
@@ -36,7 +38,9 @@ const Create = ({ roles, user }: { roles: string[]; user: UserRolesPage }) => {
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between gap-3">
-                        <div>Edit Pengguna</div>
+                        <h2 className="mb-3 text-lg font-semibold">
+                            Edit Pengguna
+                        </h2>
                     </div>
                     <Card>
                         <CardContent>
@@ -68,7 +72,53 @@ const Create = ({ roles, user }: { roles: string[]; user: UserRolesPage }) => {
                                         />
                                         <InputError message={errors.email} />
                                     </div>
-                                    <div></div>
+
+                                    <div className="mb-4">
+                                        <Label htmlFor="password">
+                                            Password Baru (Opsional)
+                                        </Label>
+                                        <Input
+                                            id="password"
+                                            type="password"
+                                            value={data.password}
+                                            onChange={(e) =>
+                                                setData(
+                                                    'password',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            placeholder="Kosongkan jika tidak ingin mengubah password"
+                                            aria-invalid={!!errors.password}
+                                        />
+                                        <InputError message={errors.password} />
+                                    </div>
+
+                                    <div className="mb-4">
+                                        <Label htmlFor="password_confirmation">
+                                            Konfirmasi Password Baru
+                                        </Label>
+                                        <Input
+                                            id="password_confirmation"
+                                            type="password"
+                                            value={data.password_confirmation}
+                                            onChange={(e) =>
+                                                setData(
+                                                    'password_confirmation',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            placeholder="Ulangi password baru"
+                                            aria-invalid={
+                                                !!errors.password_confirmation
+                                            }
+                                        />
+                                        <InputError
+                                            message={
+                                                errors.password_confirmation
+                                            }
+                                        />
+                                    </div>
+
                                     <Label>Pilih Role</Label>
                                     <div className="my-4">
                                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
@@ -123,7 +173,7 @@ const Create = ({ roles, user }: { roles: string[]; user: UserRolesPage }) => {
                                             {processing && (
                                                 <Loader2 className="animate-spin" />
                                             )}
-                                            <span>Update Role</span>
+                                            <span>Update Pengguna</span>
                                         </Button>
                                     </div>
                                 </div>

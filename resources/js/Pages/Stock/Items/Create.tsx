@@ -40,7 +40,7 @@ const Create = () => {
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between gap-3">
-                        <div>Tambah Item</div>
+                        <h2 className="text-lg font-semibold">Tambah Item</h2>
                     </div>
 
                     {/*Form*/}

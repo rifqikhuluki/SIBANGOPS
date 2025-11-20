@@ -43,7 +43,7 @@ const Create = () => {
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div className="rounded border p-6 shadow-xl">
                     <div className="mb-5 flex items-center justify-between">
-                        <div>Tambah Menu</div>
+                        <h2 className="text-lg font-semibold">Tambah Menu</h2>
                     </div>
                     <Card>
                         <CardContent>
